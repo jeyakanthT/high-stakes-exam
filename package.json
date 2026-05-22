@@ -1,0 +1,36 @@
+{
+  "name": "high-stakes-exam",
+  "version": "1.0.0",
+  "description": "NEET MVP monorepo: Next.js web app + Hono API",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev": "concurrently -n web,api -c cyan,yellow \"npm run dev:web\" \"npm run dev:api\"",
+    "build:web": "npm --prefix apps/web run build",
+    "build:api": "npm --prefix apps/api run build",
+    "build": "npm run build:web && npm run build:api",
+    "lint:web": "npm --prefix apps/web run lint",
+    "lint:api": "npm --prefix apps/api run lint",
+    "lint": "npm run lint:web && npm run lint:api",
+    "typecheck:web": "npm --prefix apps/web run typecheck",
+    "typecheck:api": "npm --prefix apps/api run typecheck",
+    "typecheck": "npm run typecheck:web && npm run typecheck:api",
+    "verify:w1": "node scripts/verify-w1.mjs",
+    "verify:w2": "node scripts/verify-w2.mjs",
+    "verify:w3": "node scripts/verify-w3.mjs",
+    "verify:w3-latency": "node scripts/verify-w3-latency.mjs",
+    "verify:w4": "node scripts/verify-w4.mjs",
+    "verify:w6": "node scripts/verify-w6.mjs",
+    "verify:w6-authz": "node scripts/verify-w6-authz.mjs",
+    "verify:w6-perf": "node scripts/verify-w6-perf.mjs",
+    "verify:w6-gemini-burst": "node scripts/verify-w6-gemini-burst.mjs",
+    "verify:w6-dashboard": "node scripts/verify-w6-dashboard.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
